@@ -19,7 +19,7 @@ class SyntheticMediaTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory(prefix="synthetic-media-", dir=os.environ.get("CREATIVE_TEST_TMP"))
         self.addCleanup(self.temporary.cleanup)
-        self.root = Path(self.temporary.name)
+        self.root = Path(self.temporary.name).resolve()  # macOS /var -> /private/var, Windows RUNNER~1 short names
 
     def capture(self, count=24, fps=24):
         images_dir = self.root / "recorded" / "images"
