@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-TEXT = {".md", ".py", ".json", ".cs", ".yaml", ".yml", ".txt", ".toml", ".asmdef"}
+TEXT = {".md", ".py", ".json", ".cs", ".yaml", ".yml", ".txt", ".toml", ".asmdef", ".sh", ".ps1"}
 SKIP_DIRS = {".git", "__pycache__", ".venv", "venv"}
 VIETNAMESE = re.compile("[\u0103\u00e2\u0111\u00ea\u00f4\u01a1\u01b0\u1ea1\u1ea3\u1ea5\u1ea7\u1ea9\u1eab\u1ead\u1eaf\u1eb1\u1eb3\u1eb5\u1eb7\u1eb9\u1ebb\u1ebd\u1ebf\u1ec1\u1ec3\u1ec5\u1ec7\u1ec9\u1ecb\u1ecd\u1ecf\u1ed1\u1ed3\u1ed5\u1ed7\u1ed9\u1edb\u1edd\u1edf\u1ee1\u1ee3\u1ee5\u1ee7\u1ee9\u1eeb\u1eed\u1eef\u1ef1\u1ef3\u1ef5\u1ef7\u1ef9]", re.I)  # Vietnamese letters with diacritics
 PRIVATE = re.compile(r"(/home/[a-z][\w.-]*/|/Users/[A-Za-z][\w.-]*/|C:\\\\Users\\\\[A-Za-z])")  # personal home paths

@@ -40,5 +40,17 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: python -B -m unittest discover -s . -p "test_*.py" -v
+      - name: Unity setup tests
+        run: python -B -m unittest discover -s integrations/unity -p "test_*.py" -v
+      - name: One-line installer syntax (bash)
+        if: runner.os != 'Windows'
+        run: bash -n install.sh
+      - name: One-line installer syntax (PowerShell)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile("$PWD/install.ps1", [ref]$null, [ref]$errors) | Out-Null
+          if ($errors) { $errors; exit 1 }
       - name: Installer dry run
         run: python install.py --target both --claude-dir ./_tmp/claude --codex-dir ./_tmp/codex --dry-run
