@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Marketing"
+  short_description: "Create store images and real gameplay video creatives"
+  default_prompt: "Use $game-marketing to inspect this game and produce the requested marketing assets."
