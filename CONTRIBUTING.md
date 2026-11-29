@@ -27,7 +27,7 @@ Thanks for improving the kit. It has three kinds of content, each with its own r
 ## Workflow
 
 ```bash
-make test     # unit tests
+make test     # unit tests (Windows without make: py tools/run_tests.py)
 make check    # repo checks
 ```
 

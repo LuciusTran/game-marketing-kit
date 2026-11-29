@@ -302,7 +302,7 @@ Automated checks never replace watching and listening. Reports list what was mea
 ## Development
 
 ```bash
-make test        # unit tests (audio/video tests are skipped without ffmpeg)
+make test        # unit tests (audio/video tests are skipped without ffmpeg); Windows: py tools/run_tests.py
 make check       # repository checks: links, skill frontmatter, English-only docs, no machine paths
 make hand        # regenerate the hand-pointer artwork
 ```

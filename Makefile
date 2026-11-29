@@ -7,8 +7,7 @@ help:            ## list targets
 	@grep -E '^[a-z]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
 
 test:            ## run all unit tests (media tests skip without ffmpeg)
-	cd $(SCRIPTS) && $(PYTHON) -B -m unittest discover -s . -p 'test_*.py' -v
-	$(PYTHON) -B -m unittest discover -s integrations/unity -p 'test_*.py' -v
+	$(PYTHON) -B tools/run_tests.py
 
 check:           ## repository checks: links, skill frontmatter, English docs, no machine paths
 	$(PYTHON) tools/check_repo.py

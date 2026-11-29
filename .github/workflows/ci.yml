@@ -35,13 +35,10 @@ jobs:
       - name: Install ffmpeg (macOS)
         if: runner.os == 'macOS'
         run: brew install ffmpeg
-      - name: Unit tests
-        working-directory: skills/game-marketing/scripts
+      - name: Unit tests (skill scripts + Unity setup)
         env:
           PYTHONUTF8: "1"
-        run: python -B -m unittest discover -s . -p "test_*.py" -v
-      - name: Unity setup tests
-        run: python -B -m unittest discover -s integrations/unity -p "test_*.py" -v
+        run: python -B tools/run_tests.py
       - name: One-line installer syntax (bash)
         if: runner.os != 'Windows'
         run: bash -n install.sh
