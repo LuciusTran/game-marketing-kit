@@ -1,0 +1,13 @@
+{
+  "name": "com.gamemarketingkit.capture",
+  "version": "1.0.0",
+  "displayName": "Game Marketing Kit - Capture",
+  "description": "Records real gameplay for marketing videos: deterministic frame capture, pointer telemetry for a hand overlay, native event logging, temporary UI hiding and a scripted step runner that games extend with their own actions. Output matches the game-marketing skill's evidence contract.",
+  "unity": "2022.3",
+  "author": { "name": "game-marketing-kit contributors" },
+  "license": "MIT",
+  "keywords": ["marketing", "capture", "trailer", "cpi", "ads", "recording"],
+  "samples": [
+    { "displayName": "Example step handlers", "description": "Shows how a game registers its own drag/tap/spawn steps.", "path": "Samples~/ExampleSteps" }
+  ]
+}
