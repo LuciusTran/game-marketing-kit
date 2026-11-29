@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "status": "unconfigured",
+  "duration_sec": null,
+  "seed": null,
+  "subjects": [],
+  "shots": [],
+  "input_actions": [],
+  "declared_cuts": [],
+  "presentation_ramps": [],
+  "audio_cues": [],
+  "end_card": {"asset": null, "dissolve_frames": null, "hold_frames": null},
+  "approved_exceptions": []
+}

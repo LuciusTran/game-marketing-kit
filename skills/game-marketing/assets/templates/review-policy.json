@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "description": "Game policy template (default output 30 fps). Configure before capture: enable only the checks the brief needs, convert frame thresholds to this output fps, list deliberate cuts. Leaving a check at NOT CONFIGURED is a declared scope, not a pass.",
+  "permitted_cuts": [],
+  "mechanics_fidelity": {
+    "required": true,
+    "description": "External adapter or human disposition must review that native mechanics and consequences were preserved (or which staging the user authorised)."
+  },
+  "checks": {
+    "capture_integrity": {
+      "required": true,
+      "applicable": true,
+      "shots": "all",
+      "thresholds": {}
+    },
+    "camera_rotation": {
+      "required": true,
+      "applicable": true,
+      "shots": "all",
+      "thresholds": {
+        "max_degrees_per_frame": 6.0
+      }
+    },
+    "camera_position": {
+      "required": false,
+      "applicable": false,
+      "shots": "all",
+      "thresholds": {
+        "max_pivot_distance_fraction_per_frame": 0.04
+      },
+      "reason": "NOT CONFIGURED for this game. Enable (applicable/required true) and set thresholds only if the brief needs it; see references/evidence-contract.md and assets/examples/review-policy-tactical.json."
+    },
+    "camera_yaw": {
+      "required": false,
+      "applicable": false,
+      "shots": "all",
+      "thresholds": {
+        "max_speed_change_degrees_per_second": 60.0
+      },
+      "reason": "NOT CONFIGURED for this game. Enable (applicable/required true) and set thresholds only if the brief needs it; see references/evidence-contract.md and assets/examples/review-policy-tactical.json."
+    },
+    "subject_overlap": {
+      "required": false,
+      "applicable": false,
+      "shots": "all",
+      "thresholds": {
+        "max_overlap_fraction": 0.15
+      },
+      "reason": "NOT CONFIGURED for this game. Enable (applicable/required true) and set thresholds only if the brief needs it; see references/evidence-contract.md and assets/examples/review-policy-tactical.json."
+    },
+    "hero_framing": {
+      "required": false,
+      "applicable": false,
+      "shots": "all",
+      "thresholds": {
+        "hero_role": "hero",
+        "min_margin": 0.05,
+        "min_height": 0.06,
+        "max_height": 0.7
+      },
+      "reason": "NOT CONFIGURED for this game. Enable (applicable/required true) and set thresholds only if the brief needs it; see references/evidence-contract.md and assets/examples/review-policy-tactical.json."
+    },
+    "sky": {
+      "required": false,
+      "applicable": false,
+      "shots": "all",
+      "thresholds": {
+        "max_fraction": 0.08
+      },
+      "reason": "NOT CONFIGURED for this game. Enable (applicable/required true) and set thresholds only if the brief needs it; see references/evidence-contract.md and assets/examples/review-policy-tactical.json."
+    },
+    "background_enemies": {
+      "required": false,
+      "applicable": false,
+      "shots": "all",
+      "thresholds": {
+        "hero_role": "hero",
+        "enemy_role": "enemy",
+        "hero_depth_reference": "centroid",
+        "min_background_enemies": 1,
+        "min_background_fraction": 0.5
+      },
+      "reason": "NOT CONFIGURED for this game. Enable (applicable/required true) and set thresholds only if the brief needs it; see references/evidence-contract.md and assets/examples/review-policy-tactical.json."
+    },
+    "finger": {
+      "required": false,
+      "applicable": false,
+      "shots": "all",
+      "thresholds": {
+        "route_mode": "none",
+        "preexisting_route_actors": [],
+        "max_drag_head_error_px": 40,
+        "max_press_center_error_px": 25,
+        "min_press_route_length_px": 0,
+        "max_press_route_length_px": 30,
+        "max_route_lead_frames": 0,
+        "max_step_px": 60
+      },
+      "reason": "NOT CONFIGURED for this game. Enable (applicable/required true) and set thresholds only if the brief needs it; see references/evidence-contract.md and assets/examples/review-policy-tactical.json."
+    },
+    "ui_fades": {
+      "required": false,
+      "applicable": false,
+      "shots": "all",
+      "thresholds": {
+        "channels": [
+          "hud"
+        ],
+        "min_frames": 3,
+        "tolerance": 0.0001
+      },
+      "reason": "NOT CONFIGURED for this game. Enable (applicable/required true) and set thresholds only if the brief needs it; see references/evidence-contract.md and assets/examples/review-policy-tactical.json."
+    },
+    "time_ramps": {
+      "required": false,
+      "applicable": false,
+      "shots": "all",
+      "thresholds": {
+        "min_frames": 3,
+        "tolerance": 0.0001
+      },
+      "reason": "NOT CONFIGURED for this game. Enable (applicable/required true) and set thresholds only if the brief needs it; see references/evidence-contract.md and assets/examples/review-policy-tactical.json."
+    },
+    "missiles": {
+      "required": false,
+      "applicable": false,
+      "shots": "all",
+      "thresholds": {
+        "timeout_frames": 45
+      },
+      "reason": "NOT CONFIGURED for this game. Enable (applicable/required true) and set thresholds only if the brief needs it; see references/evidence-contract.md and assets/examples/review-policy-tactical.json."
+    },
+    "smoke": {
+      "required": false,
+      "applicable": false,
+      "shots": "all",
+      "thresholds": {
+        "max_creative_count": 0
+      },
+      "reason": "NOT CONFIGURED for this game. Enable (applicable/required true) and set thresholds only if the brief needs it; see references/evidence-contract.md and assets/examples/review-policy-tactical.json."
+    },
+    "audio_sync": {
+      "required": false,
+      "applicable": false,
+      "shots": "all",
+      "thresholds": {
+        "required_event_types": [
+          "<your visual cue event types>"
+        ],
+        "min_delay_frames": -0.5,
+        "max_delay_frames": 1.0
+      },
+      "reason": "NOT CONFIGURED for this game. Enable (applicable/required true) and set thresholds only if the brief needs it; see references/evidence-contract.md and assets/examples/review-policy-tactical.json. A video with sound normally enables this with the game's own cue event types."
+    }
+  }
+}

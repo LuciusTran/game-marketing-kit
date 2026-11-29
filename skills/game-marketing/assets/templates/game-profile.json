@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "game_name": "",
+  "engine": "",
+  "engine_version": null,
+  "project_root": null,
+  "capture_backend": null,
+  "target_instance": null,
+  "scene_or_level": null,
+  "native_gameplay_reference": null,
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "coordinates": {
+    "world_up": null,
+    "world_units_per_meter": null,
+    "screen_origin": "top_left"
+  },
+  "mechanics": {
+    "input_model": null,
+    "real_input_entrypoints": [],
+    "route_solver": null,
+    "rendered_route_reader": null,
+    "movement_reader": null,
+    "action_submit": null,
+    "effect_observers": []
+  },
+  "presentation": {
+    "game_camera": null,
+    "render_pipeline": null,
+    "ui_channels": [],
+    "runtime_skin_api": null
+  },
+  "staging": {
+    "authorized_changes": [],
+    "forbidden_changes": [],
+    "unchanged_assets": []
+  },
+  "restoration": {
+    "time": null,
+    "camera": null,
+    "input": null,
+    "ui": null,
+    "materials": null,
+    "resolution": null
+  },
+  "tools": {
+    "computer_use_allowed": null,
+    "ffmpeg": null,
+    "ffprobe": null
+  },
+  "review_boundary": {
+    "deliverables": [],
+    "max_final_tests": null,
+    "stop_after": null
+  },
+  "asset_credits": []
+}
