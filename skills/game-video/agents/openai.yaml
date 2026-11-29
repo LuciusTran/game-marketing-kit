@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Video"
+  short_description: "Create gameplay video from a game project link"
+  default_prompt: "Use $game-video with the provided game project path or URL."
