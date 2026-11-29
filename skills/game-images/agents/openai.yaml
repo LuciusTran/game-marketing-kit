@@ -1,0 +1,4 @@
+interface:
+  display_name: "Game Images"
+  short_description: "Create store images from a game project link"
+  default_prompt: "Use $game-images with the provided game project path or URL."
