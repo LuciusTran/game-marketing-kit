@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "run_id": "synthetic-example-v1",
+  "synthetic": true,
+  "complete": true,
+  "decoded_final_audio": true,
+  "final_media_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "events": [
+    {"event_id": "launch-1", "visual_frame": 0, "audio_sample": 400, "sample_rate": 48000},
+    {"event_id": "hit-1", "visual_frame": 2, "audio_sample": 3600, "sample_rate": 48000}
+  ],
+  "note": "SYNTHETIC CODE FIXTURE ONLY. No game audio was decoded. Tests replace the placeholder media hash in temporary directories."
+}

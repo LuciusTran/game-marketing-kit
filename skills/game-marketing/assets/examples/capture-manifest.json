@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "run_id": "synthetic-example-v1",
+  "synthetic": true,
+  "complete": true,
+  "expected_frame_count": 4,
+  "fps": 30,
+  "width": 720,
+  "height": 1280,
+  "frames": "frames.jsonl",
+  "events": "events.jsonl",
+  "audio_audit": "audio-audit.json",
+  "source": {
+    "complete": true,
+    "run_id": "synthetic-example-v1",
+    "final_media": "synthetic-final.bin",
+    "final_media_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "mechanics_fidelity": {"status": "not_measured"},
+  "note": "SYNTHETIC CODE FIXTURE ONLY. The absent synthetic-final.bin intentionally prevents this example from being treated as real delivery evidence. Tests create disposable bytes and correct hashes in isolated temporary directories."
+}

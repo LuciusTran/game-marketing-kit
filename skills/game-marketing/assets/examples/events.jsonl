@@ -1,0 +1,4 @@
+{"schema_version":1,"run_id":"synthetic-example-v1","id":"fade-1","type":"ui_fade","frame":0,"end_frame":2,"shot_id":"shot-01","channel":"tutorial","from":0,"to":1}
+{"schema_version":1,"run_id":"synthetic-example-v1","id":"ramp-1","type":"time_ramp","frame":0,"end_frame":2,"shot_id":"shot-01","from":1,"to":0.5}
+{"schema_version":1,"run_id":"synthetic-example-v1","id":"launch-1","type":"missile_launch","frame":0,"shot_id":"shot-01","missile_id":"m1"}
+{"schema_version":1,"run_id":"synthetic-example-v1","id":"hit-1","type":"missile_hit","frame":2,"shot_id":"shot-01","missile_id":"m1"}
