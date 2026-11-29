@@ -1,0 +1,14 @@
+{
+  "sample_rate": 48000,
+  "fps": 30,
+  "duration_frames": 450,
+  "target_lufs": -14.0,
+  "peak_ceiling_db": -6.0,
+  "tail_fade_s": 0.4,
+  "beds": [{"file": "audio/menu_ambience.ogg", "gain_db": -21, "fade_in_s": 0.2}],
+  "placements": [
+    {"id": "shot-1", "file": "audio/rifle_01.ogg", "frame": 36, "gain_db": -6, "pan": -0.3, "max_seconds": 1.4},
+    {"id": "boom-1", "file": "audio/explosion_large_04.ogg", "frame": 120, "gain_db": 0, "max_seconds": 3.2, "fade_out_s": 0.6},
+    {"file": "audio/impact_flesh_01.ogg", "frame": 38, "gain_db": -10, "max_seconds": 0.6}
+  ]
+}

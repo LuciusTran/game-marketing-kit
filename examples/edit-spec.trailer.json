@@ -1,0 +1,28 @@
+{
+  "output": "../cpi/mygame-trailer-30s.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "total_frames": 900,
+  "font": "../../../Assets/Fonts/Title-Black.ttf",
+  "hand": "drag",
+  "shots": [
+    {"id": "open-blast", "run": "../runs/20260101T000000Z-volcano", "start": 219, "length": 40, "zoom": [1.3, 1.18], "caption": "BLOW THEM UP!", "mode": "SANDBOX MODE"},
+    {"id": "weapons", "run": "../runs/20260101T000000Z-guns", "start": 165, "length": 100, "zoom": [1.12, 1.2], "caption": "ENDLESS WEAPONS", "mode": "SANDBOX MODE", "transition_in": {"type": "zoomin", "frames": 8}},
+    {"id": "acid-lab", "run": "../runs/20260101T000000Z-biolab", "start": 114, "length": 104, "zoom": [1.3, 1.4], "focus": [0.88, 0.75], "caption": "TOXIC LABS", "mode": "SANDBOX MODE", "transition_in": {"type": "dip", "frames": 10}},
+    {"id": "pvp", "run": "../runs/20260101T000000Z-pvp", "start": 60, "length": 200, "zoom": [1.12, 1.2], "focus": [0.5, 0.9], "caption": "EPIC PVP BATTLES", "mode": "PVP MODE", "mode_color": [255, 196, 0], "transition_in": {"type": "flash", "frames": 6}, "fit": true},
+    {"id": "tower", "run": "../runs/20260101T000000Z-pvp", "start": 820, "length": 79, "caption": "TAKE DOWN THE TOWER", "mode": "PVP MODE", "mode_color": [255, 196, 0], "transition_in": {"type": "zoomin", "frames": 8}},
+    {"id": "finale", "run": "../runs/20260101T000000Z-volcano", "start": 470, "length": 105, "caption": "GO NUCLEAR", "mode": "SANDBOX MODE", "transition_in": {"type": "flash", "frames": 6}}
+  ],
+  "endcard": {"length": 70, "icon": "../../../StoreListing/google-play/icon-512.png", "title": "MY GAME", "button": "PLAY NOW", "transition_in": {"type": "fade", "frames": 12}},
+  "audio": {
+    "sound_roots": ["../../../Assets/Audio"],
+    "bed": {"clip": "menu_ambience", "gain_db": -21},
+    "transition_whoosh": ["bullet_whizby_01"],
+    "rules": [
+      {"event": "native_weapon_use", "clips_from_event": ["ShotSounds"], "gain_db": -6, "max_seconds": 1.4, "onset": "visual"},
+      {"event": "native_explosion", "clips": ["explosion_large_04"], "onset": "visual", "audit": true, "fade_out_s": 0.6},
+      {"event": "native_use_nuke", "clips": ["atom_bomb"], "onset": "flash", "audit": true, "max_seconds": 7}
+    ]
+  }
+}

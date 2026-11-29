@@ -1,0 +1,30 @@
+{
+  "output": "../cpi/mygame-cpi-01-explosives-30s.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "total_frames": 900,
+  "hand": "drag",
+  "hand_width_px": 150,
+  "shots": [
+    {"id": "hook-big-blast", "run": "../runs/20260101T000000Z-volcano", "start": 482, "length": 90, "zoom": [1.0, 1.06]},
+    {"id": "drag-heroes-and-tnt", "run": "../runs/20260101T000000Z-lab", "start": 0, "length": 340, "zoom": [1.12, 1.16],
+     "focus": [0.55, 0.62], "transition_in": {"type": "flash", "frames": 6}},
+    {"id": "chain-explosion", "run": "../runs/20260101T000000Z-volcano", "start": 150, "length": 160,
+     "transition_in": {"type": "zoomin", "frames": 8}},
+    {"id": "second-wave-and-finale", "run": "../runs/20260101T000000Z-volcano", "start": 298, "length": 332,
+     "transition_in": {"type": "whip", "frames": 8}, "fit": true}
+  ],
+  "audio": {
+    "sound_roots": ["../../../Assets/Audio"],
+    "bed": {"clip": "menu_ambience", "gain_db": -21},
+    "transition_whoosh": ["bullet_whizby_01", "bullet_whizby_02"],
+    "peak_ceiling_db": -6.0,
+    "rules": [
+      {"event": "native_weapon_use", "clips_from_event": ["ShotSounds", "LaunchingSounds"], "gain_db": -6, "max_seconds": 1.4, "onset": "visual"},
+      {"event": "native_damage", "clips": ["impact_flesh_01", "impact_flesh_02"], "gain_db": -10, "max_seconds": 0.6, "min_gap_frames": 4},
+      {"event": "native_explosion", "clips": ["explosion_large_04", "explosion_large_05"], "gain_db": 0, "max_seconds": 3.2, "onset": "visual", "audit": true, "fade_out_s": 0.6},
+      {"event": "native_use_nuke", "clips": ["atom_bomb"], "gain_db": 1, "max_seconds": 7, "onset": "flash", "audit": true, "fade_out_s": 1.5}
+    ]
+  }
+}
