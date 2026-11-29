@@ -77,7 +77,7 @@ class ClientConfigTests(unittest.TestCase):
 class EndToEndTests(unittest.TestCase):
     def test_before_and_after_first_unity_open(self):
         with tempfile.TemporaryDirectory() as tmp:
-            project = make_project(Path(tmp) / "Game")
+            project = make_project(Path(tmp).resolve() / "Game")  # macOS /var -> /private/var, Windows 8.3 names
             out = run(str(project), "--mcp-version", "1.16.0", "--dry-run")
             self.assertIn("[dry run] add com.ivanmurzak.unity.mcp 1.16.0", out)
             self.assertNotIn(su.MCP_PACKAGE, (project / "Packages" / "manifest.json").read_text())
