@@ -2,6 +2,14 @@
 
 ## Install the package
 
+Automatic, together with Unity-MCP and the MCP client configuration:
+
+```bash
+python3 integrations/unity/setup_unity.py /path/to/MyUnityGame
+```
+
+By hand:
+
 ```text
 Window → Package Manager → + → Add package from git URL…
 https://github.com/LuciusTran/game-marketing-kit.git?path=/integrations/unity/MarketingCapture

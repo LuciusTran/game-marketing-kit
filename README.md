@@ -55,15 +55,48 @@ report and copies everything — zipped — into a per-game delivery folder.
 
 ## Quick start
 
+**One line — installs everything that can be installed automatically** (Python on Windows, Pillow, numpy, ffmpeg,
+Claude Code, the three skills, the delivery folder and its guide):
+
+| OS | Command |
+|---|---|
+| macOS / Linux | `curl -fsSL https://raw.githubusercontent.com/LuciusTran/game-marketing-kit/main/install.sh \| bash` |
+| Windows (PowerShell) | `irm https://raw.githubusercontent.com/LuciusTran/game-marketing-kit/main/install.ps1 \| iex` |
+
+Add a Unity project in the same step — the installer adds the Unity-MCP plugin and this kit's capture package to
+`Packages/manifest.json` and writes the MCP server into `.mcp.json` (Claude Code) and `.codex/config.toml` (Codex):
+
+```bash
+# macOS / Linux
+curl -fsSL https://raw.githubusercontent.com/LuciusTran/game-marketing-kit/main/install.sh | bash -s -- --unity-project ~/Projects/MyGame
+```
+
+```powershell
+# Windows
+$env:GMK_UNITY_PROJECT = "D:\Projects\MyGame"; irm https://raw.githubusercontent.com/LuciusTran/game-marketing-kit/main/install.ps1 | iex
+```
+
+Open the project in Unity once (the plugin downloads its MCP server and picks a port), then run the Unity step again
+to finish the client configuration:
+
+```bash
+python3 ~/game-marketing-kit/integrations/unity/setup_unity.py ~/Projects/MyGame
+```
+
+The only steps left by hand: signing in to Claude Code the first time you run `claude`, and opening Unity.
+
+**Or from a clone:**
+
 ```bash
 git clone https://github.com/LuciusTran/game-marketing-kit.git
 cd game-marketing-kit
-python3 bootstrap.py --install-deps      # checks the machine, installs Pillow/numpy, installs the skills
+python3 bootstrap.py --all               # checks the machine, installs Pillow/numpy/ffmpeg/Claude Code and the skills
+python3 bootstrap.py --unity-project ~/Projects/MyGame   # optional: prepare a Unity project (Unity-MCP + MCP config)
 ```
 
 `bootstrap.py` installs the three skills into `~/.claude/skills/` (Claude Code) and `~/.agents/skills/` (Codex), picks
-a delivery folder for your OS and copies a `HOW-TO-USE.md` guide into it. Install **ffmpeg** separately if it reports
-it missing:
+a delivery folder for your OS and copies a `HOW-TO-USE.md` guide into it. With `--all` (or `--install-deps`) it also
+installs **ffmpeg** through the system package manager; the manual commands are:
 
 | OS | Command |
 |---|---|
@@ -97,9 +130,10 @@ Details and per-OS install commands: [docs/ai-tools-setup.md#5-platform-support]
 
 ## Using it with Claude Code
 
-1. **Open the game** in its editor. For Unity, install an MCP bridge such as
-   [Unity-MCP / AI Game Developer](https://github.com/IvanMurzak/Unity-MCP) and keep the project open (one editor
-   instance per project). Optionally add this repo's [Unity capture package](integrations/unity/MarketingCapture).
+1. **Open the game** in its editor. For Unity, run `setup_unity.py <project>` (or `--unity-project` in the installer)
+   to add [Unity-MCP / AI Game Developer](https://github.com/IvanMurzak/Unity-MCP) and the
+   [Unity capture package](integrations/unity/MarketingCapture), and keep the project open (one editor instance per
+   project).
 2. **Start Claude Code** (CLI, desktop or IDE) and invoke a skill:
 
    | Command | Does |
@@ -154,6 +188,7 @@ Architecture details: [docs/architecture.md](docs/architecture.md)
 
 ```text
 game-marketing-kit/
+├── install.sh / install.ps1        # one-line installers (download kit, then bootstrap --all)
 ├── bootstrap.py                    # one-command machine setup (deps check, install, delivery folder)
 ├── install.py                      # install/update skills for Claude Code and/or Codex
 ├── skills/
@@ -166,6 +201,7 @@ game-marketing-kit/
 │   ├── game-video/                 # entry point for the video branch
 │   └── game-images/                # entry point for the store-image branch
 ├── integrations/unity/MarketingCapture/   # UPM package: capture session, pointer, UI hiding, step runner
+├── integrations/unity/setup_unity.py      # adds Unity-MCP + capture package, writes .mcp.json / .codex config
 ├── examples/                       # edit specs, step script, mix spec
 ├── docs/                           # guides
 ├── tools/                          # repo maintenance (hand artwork generator, repo checks)
@@ -188,6 +224,10 @@ All scripts live in `skills/game-marketing/scripts/`, run with Python 3.10+, and
 | `deliver.py` | Copy deliverables into `<root>/<Game Name>/`, write a checksum manifest, `--zip` an archive, print the root (`--show-root`). |
 
 ## Unity integration
+
+Automatic: `python3 integrations/unity/setup_unity.py <UnityProject>` adds the
+[Unity-MCP](https://github.com/IvanMurzak/Unity-MCP) plugin (OpenUPM, latest version) and the capture package below to
+`Packages/manifest.json`, then configures the MCP server for Claude Code and Codex (`--dry-run` shows the changes).
 
 [`integrations/unity/MarketingCapture`](integrations/unity/MarketingCapture) is a dependency-free UPM package:
 

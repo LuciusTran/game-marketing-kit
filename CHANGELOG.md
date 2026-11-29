@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0
+
+Automatic setup.
+
+- One-line installers: `install.sh` (macOS/Linux, `curl | bash`) and `install.ps1` (Windows, `irm | iex`) download or
+  update the kit, install Python when missing and run `bootstrap.py --all`.
+- `bootstrap.py`: `--install-deps` now also installs ffmpeg (winget / Homebrew / apt / dnf / pacman);
+  `--install-claude` runs the official Claude Code installer; `--all`; `--unity-project <dir>` (repeatable).
+- `integrations/unity/setup_unity.py`: adds the OpenUPM registry, Unity-MCP (latest version) and the capture package
+  to `Packages/manifest.json`, and writes the MCP server into `.mcp.json` (Claude Code) and `.codex/config.toml`
+  (Codex) from the plugin's own port and server binary. Idempotent, `--dry-run`, never overwrites existing entries.
+- CI: Unity setup tests on all three OSes, bash and PowerShell syntax checks for the installers.
+
 ## 1.0.0
 
 First public release.

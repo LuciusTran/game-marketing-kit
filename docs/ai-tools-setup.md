@@ -16,6 +16,43 @@ flowchart LR
     PY --> OUT[Delivery folder]
 ```
 
+## Automatic setup
+
+Everything on this page except signing in can be done by the installers:
+
+| OS | Command |
+|---|---|
+| macOS / Linux | `curl -fsSL https://raw.githubusercontent.com/LuciusTran/game-marketing-kit/main/install.sh \| bash -s -- --unity-project ~/Projects/MyGame` |
+| Windows (PowerShell) | `$env:GMK_UNITY_PROJECT = "D:\Projects\MyGame"; irm https://raw.githubusercontent.com/LuciusTran/game-marketing-kit/main/install.ps1 \| iex` |
+
+| Step | Automatic? | Done by |
+|---|---|---|
+| Python 3.10+ | Windows (winget), macOS (Homebrew), Debian/Ubuntu/Fedora (sudo) | `install.sh` / `install.ps1` |
+| Pillow, numpy | yes (`pip --user`) | `bootstrap.py --install-deps` |
+| ffmpeg | yes: winget / brew / apt / dnf / pacman | `bootstrap.py --install-deps` |
+| Claude Code | yes, official installer, when `claude` is missing | `bootstrap.py --install-claude` |
+| Skills for Claude Code and Codex | yes | `install.py` (via bootstrap) |
+| Delivery folder + `HOW-TO-USE.md` | yes, per OS | bootstrap |
+| Unity-MCP plugin + OpenUPM registry | yes, written into `Packages/manifest.json` | `integrations/unity/setup_unity.py` |
+| Kit capture package | yes (git URL; `--no-capture-package` to skip) | `setup_unity.py` |
+| Claude Code MCP config (`.mcp.json`) | yes, after Unity has opened the project once | `setup_unity.py` (run again) |
+| Codex MCP config (`.codex/config.toml`) | yes, after Unity has opened the project once | `setup_unity.py` (run again) |
+| Codex CLI | no (optional): `npm install -g @openai/codex` | you |
+| Signing in to Claude Code / Codex, opening Unity | no | you |
+
+`bootstrap.py --all` is what the one-line installers run; `--unity-project` can be given several times. The Unity step
+on its own:
+
+```bash
+python3 integrations/unity/setup_unity.py ~/Projects/MyGame --dry-run   # show the changes
+python3 integrations/unity/setup_unity.py ~/Projects/MyGame             # apply; run again after opening Unity
+```
+
+It never overwrites an existing `ai-game-developer` entry, keeps an installed Unity-MCP version unless `--upgrade`,
+and prints the plugin's installer link
+(<https://github.com/IvanMurzak/Unity-MCP/releases/latest/download/AI-Game-Dev-Installer.unitypackage>) in case the
+Package Manager route is blocked. The sections below describe the same steps by hand.
+
 ## 1. Claude Code
 
 Official documentation: <https://docs.claude.com/en/docs/claude-code/overview>
@@ -49,17 +86,41 @@ Play mode, set up scenes, drive gameplay and record takes.
 
 ### Install into the game project
 
-Follow the current instructions in the Unity-MCP README. The usual routes are:
+Automatic: `python3 integrations/unity/setup_unity.py <project>` (see [Automatic setup](#automatic-setup)). By hand,
+any of the routes in the Unity-MCP README:
 
-- the **installer `.unitypackage`** from the project's GitHub releases (double-click / import into the project), or
-- **OpenUPM**: `openupm add com.ivanmurzak.unity.mcp` in the project folder.
+- the **installer**: <https://github.com/IvanMurzak/Unity-MCP/releases/latest/download/AI-Game-Dev-Installer.unitypackage>
+  — open it with the project loaded (double-click, or *Assets → Import Package → Custom Package*);
+- **OpenUPM CLI**: `openupm add com.ivanmurzak.unity.mcp` in the project folder;
+- **unity-mcp-cli** (Node.js 22.14+): `npx unity-mcp-cli install-plugin ./MyUnityProject`, then
+  `npx unity-mcp-cli setup-mcp claude-code ./MyUnityProject`;
+- **manifest**: scoped registry `https://package.openupm.com` with scopes `com.ivanmurzak` and `extensions.unity`, then
+  add `com.ivanmurzak.unity.mcp` by name in the Package Manager.
+
+Requirements: Unity 2022.3+, and **no spaces in the project path** (a Unity-MCP limitation; `setup_unity.py` warns).
 
 Open the plugin window from the Unity menu (look for **AI Game Developer** / **Unity-MCP** under `Window` or
 `Tools`). It shows the server status, the port and a ready-made client configuration.
 
 ### Connect Claude Code
 
-Use the configuration the plugin window shows. For an HTTP server on port `<port>`:
+`setup_unity.py` writes this for you. By hand, use the configuration the plugin window shows (its *Configure*
+button can write it too). The local server the plugin ships runs over stdio:
+
+```json
+{
+  "mcpServers": {
+    "ai-game-developer": {
+      "type": "stdio",
+      "command": "<project>/Library/mcp-server/<platform>/gamedev-mcp-server",
+      "args": ["port=<port>", "client-transport=stdio"]
+    }
+  }
+}
+```
+
+`<platform>` is `win-x64`, `osx-arm64`, `osx-x64`, `linux-x64` or `linux-arm64` (`.exe` on Windows). For an HTTP
+server on port `<port>`:
 
 ```bash
 claude mcp add --transport http ai-game-developer http://localhost:<port>/mcp
@@ -81,8 +142,18 @@ plugin shows the server running, then retry.
 
 ### Connect Codex
 
-Codex reads MCP servers from `~/.codex/config.toml`. For an HTTP server, a stdio bridge such as `mcp-remote` works
-with any Codex version:
+`setup_unity.py` writes `<project>/.codex/config.toml`:
+
+```toml
+[mcp_servers.ai-game-developer]
+enabled = true
+command = "<project>/Library/mcp-server/<platform>/gamedev-mcp-server"
+args = ["port=<port>", "client-transport=stdio"]
+tool_timeout_sec = 300
+```
+
+Codex also reads `~/.codex/config.toml`. For an HTTP server, a stdio bridge such as `mcp-remote` works with any Codex
+version:
 
 ```toml
 [mcp_servers.ai-game-developer]
