@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local configuration and machine state
+skills/game-marketing/delivery.json
+.env
+*.local.json
+
+# Media produced while testing the tools (outputs belong to game projects, not this repo)
+*.mp4
+*.mov
+*.wav
+*-work/
+runs/
+/out/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
