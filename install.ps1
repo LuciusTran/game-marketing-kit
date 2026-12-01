@@ -1,17 +1,17 @@
 # One-line installer for Windows (PowerShell 5.1+):
 #
-#   irm https://raw.githubusercontent.com/LuciusTran/game-marketing-kit/main/install.ps1 | iex
+#   irm https://gitlab.com/dauthangx/dreamy-auto-creative/-/raw/main/install.ps1 | iex
 #
 # With a Unity project (and/or a fixed delivery folder), set variables first:
 #
 #   $env:GMK_UNITY_PROJECT = "D:\Projects\MyGame"; $env:GMK_DELIVERY_ROOT = "D:\Marketing_Game"
-#   irm https://raw.githubusercontent.com/LuciusTran/game-marketing-kit/main/install.ps1 | iex
+#   irm https://gitlab.com/dauthangx/dreamy-auto-creative/-/raw/main/install.ps1 | iex
 #
 # Downloads (or updates) the kit in $env:GMK_DIR (default %USERPROFILE%\game-marketing-kit), installs Python with
 # winget when missing, and runs bootstrap.py --all, which installs Pillow, numpy, ffmpeg and Claude Code when
 # missing, installs the skills, prepares the delivery folder and prepares the Unity project.
 $ErrorActionPreference = 'Stop'
-$Repo = 'https://github.com/LuciusTran/game-marketing-kit'
+$Repo = 'https://gitlab.com/dauthangx/dreamy-auto-creative'
 $Dir = if ($env:GMK_DIR) { $env:GMK_DIR } else { Join-Path $HOME 'game-marketing-kit' }
 
 function Say($msg) { Write-Host "==> $msg" -ForegroundColor Cyan }
@@ -57,10 +57,10 @@ if (Test-Path (Join-Path $Dir '.git')) {
     $tmp = Join-Path ([IO.Path]::GetTempPath()) ([Guid]::NewGuid())
     New-Item -ItemType Directory $tmp | Out-Null
     $zip = Join-Path $tmp 'kit.zip'
-    Invoke-WebRequest "$Repo/archive/refs/heads/main.zip" -OutFile $zip -UseBasicParsing
+    Invoke-WebRequest "$Repo/-/archive/main/dreamy-auto-creative-main.zip" -OutFile $zip -UseBasicParsing
     Expand-Archive $zip -DestinationPath $tmp
     if (Test-Path $Dir) { Remove-Item $Dir -Recurse -Force }
-    Move-Item (Join-Path $tmp 'game-marketing-kit-main') $Dir
+    Move-Item (Join-Path $tmp 'dreamy-auto-creative-main') $Dir
     Remove-Item $tmp -Recurse -Force
 }
 

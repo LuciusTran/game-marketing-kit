@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # One-line installer for macOS and Linux:
 #
-#   curl -fsSL https://raw.githubusercontent.com/LuciusTran/game-marketing-kit/main/install.sh | bash
-#   curl -fsSL https://raw.githubusercontent.com/LuciusTran/game-marketing-kit/main/install.sh | bash -s -- --unity-project ~/Projects/MyGame
+#   curl -fsSL https://gitlab.com/dauthangx/dreamy-auto-creative/-/raw/main/install.sh | bash
+#   curl -fsSL https://gitlab.com/dauthangx/dreamy-auto-creative/-/raw/main/install.sh | bash -s -- --unity-project ~/Projects/MyGame
 #
 # Downloads (or updates) the kit in $GMK_DIR (default ~/game-marketing-kit) and runs
 #   bootstrap.py --all [your arguments]
@@ -10,7 +10,7 @@
 # folder and, with --unity-project, adds Unity-MCP to the project and configures the MCP server.
 set -euo pipefail
 
-REPO="https://github.com/LuciusTran/game-marketing-kit"
+REPO="https://gitlab.com/dauthangx/dreamy-auto-creative"
 DIR="${GMK_DIR:-$HOME/game-marketing-kit}"
 
 say() { printf '\033[1m==> %s\033[0m\n' "$*"; }
@@ -48,9 +48,9 @@ main() {
     fi
     say "Downloading into $DIR"
     tmp="$(mktemp -d)"
-    curl -fsSL "$REPO/archive/refs/heads/main.tar.gz" | tar -xz -C "$tmp"
+    curl -fsSL "$REPO/-/archive/main/dreamy-auto-creative-main.tar.gz" | tar -xz -C "$tmp"
     rm -rf "$DIR"
-    mv "$tmp"/game-marketing-kit-main "$DIR"
+    mv "$tmp"/dreamy-auto-creative-main "$DIR"
     rm -rf "$tmp"
   fi
 

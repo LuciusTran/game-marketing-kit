@@ -6,7 +6,6 @@
 
 Built for [Claude Code](https://docs.claude.com/en/docs/claude-code/overview) and OpenAI Codex. Engine-agnostic workflow, with a ready-made Unity capture package.
 
-[![CI](https://github.com/LuciusTran/game-marketing-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/LuciusTran/game-marketing-kit/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Unity](https://img.shields.io/badge/Unity-2022.3%2B-black)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -55,25 +54,29 @@ report and copies everything — zipped — into a per-game delivery folder.
 
 ## Quick start
 
+**One prompt, two links:** paste the prompt from [docs/run-from-links.md](docs/run-from-links.md) into Claude Code with
+the game's repository link and your request; the agent installs what is missing, clones the game, works on a
+`marketing` branch created from `build_android`, delivers and pushes that branch.
+
 **One line — installs everything that can be installed automatically** (Python on Windows, Pillow, numpy, ffmpeg,
 Claude Code, the three skills, the delivery folder and its guide):
 
 | OS | Command |
 |---|---|
-| macOS / Linux | `curl -fsSL https://raw.githubusercontent.com/LuciusTran/game-marketing-kit/main/install.sh \| bash` |
-| Windows (PowerShell) | `irm https://raw.githubusercontent.com/LuciusTran/game-marketing-kit/main/install.ps1 \| iex` |
+| macOS / Linux | `curl -fsSL https://gitlab.com/dauthangx/dreamy-auto-creative/-/raw/main/install.sh \| bash` |
+| Windows (PowerShell) | `irm https://gitlab.com/dauthangx/dreamy-auto-creative/-/raw/main/install.ps1 \| iex` |
 
 Add a Unity project in the same step — the installer adds the Unity-MCP plugin and this kit's capture package to
 `Packages/manifest.json` and writes the MCP server into `.mcp.json` (Claude Code) and `.codex/config.toml` (Codex):
 
 ```bash
 # macOS / Linux
-curl -fsSL https://raw.githubusercontent.com/LuciusTran/game-marketing-kit/main/install.sh | bash -s -- --unity-project ~/Projects/MyGame
+curl -fsSL https://gitlab.com/dauthangx/dreamy-auto-creative/-/raw/main/install.sh | bash -s -- --unity-project ~/Projects/MyGame
 ```
 
 ```powershell
 # Windows
-$env:GMK_UNITY_PROJECT = "D:\Projects\MyGame"; irm https://raw.githubusercontent.com/LuciusTran/game-marketing-kit/main/install.ps1 | iex
+$env:GMK_UNITY_PROJECT = "D:\Projects\MyGame"; irm https://gitlab.com/dauthangx/dreamy-auto-creative/-/raw/main/install.ps1 | iex
 ```
 
 Open the project in Unity once (the plugin downloads its MCP server and picks a port), then run the Unity step again
@@ -88,7 +91,7 @@ The only steps left by hand: signing in to Claude Code the first time you run `c
 **Or from a clone:**
 
 ```bash
-git clone https://github.com/LuciusTran/game-marketing-kit.git
+git clone https://gitlab.com/dauthangx/dreamy-auto-creative.git
 cd game-marketing-kit
 python3 bootstrap.py --all               # checks the machine, installs Pillow/numpy/ffmpeg/Claude Code and the skills
 python3 bootstrap.py --unity-project ~/Projects/MyGame   # optional: prepare a Unity project (Unity-MCP + MCP config)
@@ -233,7 +236,7 @@ Automatic: `python3 integrations/unity/setup_unity.py <UnityProject>` adds the
 
 ```text
 Package Manager → Add package from git URL →
-https://github.com/LuciusTran/game-marketing-kit.git?path=/integrations/unity/MarketingCapture
+https://gitlab.com/dauthangx/dreamy-auto-creative.git?path=/integrations/unity/MarketingCapture
 ```
 
 - `MarketingCaptureSession` — deterministic recording of frames, `frames.jsonl`, `events.jsonl`, status, full

@@ -12,7 +12,7 @@ By hand:
 
 ```text
 Window → Package Manager → + → Add package from git URL…
-https://github.com/LuciusTran/game-marketing-kit.git?path=/integrations/unity/MarketingCapture
+https://gitlab.com/dauthangx/dreamy-auto-creative.git?path=/integrations/unity/MarketingCapture
 ```
 
 Requires Unity 2022.3+ (uses `FindObjectsByType`). No other dependencies.

@@ -15,8 +15,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/LuciusTran/game-marketing-kit"
-Issues = "https://github.com/LuciusTran/game-marketing-kit/issues"
+Homepage = "https://gitlab.com/dauthangx/dreamy-auto-creative"
+Issues = "https://gitlab.com/dauthangx/dreamy-auto-creative/-/issues"
 
 [tool.ruff]
 line-length = 160

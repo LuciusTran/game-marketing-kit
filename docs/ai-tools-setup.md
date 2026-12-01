@@ -22,8 +22,8 @@ Everything on this page except signing in can be done by the installers:
 
 | OS | Command |
 |---|---|
-| macOS / Linux | `curl -fsSL https://raw.githubusercontent.com/LuciusTran/game-marketing-kit/main/install.sh \| bash -s -- --unity-project ~/Projects/MyGame` |
-| Windows (PowerShell) | `$env:GMK_UNITY_PROJECT = "D:\Projects\MyGame"; irm https://raw.githubusercontent.com/LuciusTran/game-marketing-kit/main/install.ps1 \| iex` |
+| macOS / Linux | `curl -fsSL https://gitlab.com/dauthangx/dreamy-auto-creative/-/raw/main/install.sh \| bash -s -- --unity-project ~/Projects/MyGame` |
+| Windows (PowerShell) | `$env:GMK_UNITY_PROJECT = "D:\Projects\MyGame"; irm https://gitlab.com/dauthangx/dreamy-auto-creative/-/raw/main/install.ps1 \| iex` |
 
 | Step | Automatic? | Done by |
 |---|---|---|

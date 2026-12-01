@@ -33,7 +33,7 @@ MCP_FALLBACK_VERSION = "1.16.0"
 OPENUPM_URL = "https://package.openupm.com"
 OPENUPM_SCOPES = ("com.ivanmurzak", "extensions.unity")
 CAPTURE_PACKAGE = "com.gamemarketingkit.capture"
-CAPTURE_URL = "https://github.com/LuciusTran/game-marketing-kit.git?path=/integrations/unity/MarketingCapture"
+CAPTURE_URL = "https://gitlab.com/dauthangx/dreamy-auto-creative.git?path=/integrations/unity/MarketingCapture"
 SERVER_NAME = "ai-game-developer"
 PLUGIN_CONFIG = Path("UserSettings") / "AI-Game-Developer-Config.json"
 INSTALLER_URL = "https://github.com/IvanMurzak/Unity-MCP/releases/latest/download/AI-Game-Dev-Installer.unitypackage"
