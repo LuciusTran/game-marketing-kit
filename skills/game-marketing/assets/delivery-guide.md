@@ -44,7 +44,7 @@ Useful additions in plain words:
 
 ## Before you start
 
-- Unity games: use Unity `6000.4.12f1` in headless mode for automated work: `Unity -batchmode -nographics -quit -projectPath <project>`. Do not open the Unity Editor GUI or the same project in two editor processes.
+- Unity games: Unity `6000.4.12f1`. The AI first works in headless batch mode (`Unity -batchmode -nographics -quit -projectPath <project>`); if that fails it opens the Unity Editor normally by itself. You do not need to watch or use that window. Do not open the same project in a second editor while it works.
 - The project path must be readable. A store link alone cannot replace real gameplay.
 - Python 3.10+ and ffmpeg must be installed (run `python3 bootstrap.py --check-only` from the kit).
 
@@ -60,6 +60,6 @@ From the kit folder: `python3 install.py --target both --update`. Old copies are
 
 ## Troubleshooting
 
-- "Cannot connect to Unity": verify the requested project uses Unity `6000.4.12f1` and that the matching Unity executable can run it with `-batchmode -nographics -quit -projectPath <project>`; do not open the Unity Editor GUI to retry.
+- "Cannot connect to Unity": verify the requested project uses Unity `6000.4.12f1` and that the matching Unity executable is installed. The AI tries batch mode first and then a normal editor window; close any other editor that has the same project open, then ask it to retry.
 - A video shows a game bug: ask to "drop that shot" or "fix that bug"; game fixes are made separately on the main branch when you ask.
 - Nothing is ever overwritten silently; new versions get new names.

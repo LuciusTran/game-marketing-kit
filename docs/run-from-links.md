@@ -50,7 +50,8 @@ Then switch to the `marketing` branch exactly as described in the kit's
 For a Unity project (it has `Assets/` and `ProjectSettings/ProjectVersion.txt`), read the editor version and find the
 matching Unity executable (Unity Hub's install folder). If that version is missing and the Unity Hub CLI is
 available, install it with the Hub in headless mode; otherwise tell the user which version to install. Follow
-[Unity adaptation](../skills/game-marketing/references/unity-adaptation.md) for how Unity is launched.
+[Unity adaptation](../skills/game-marketing/references/unity-adaptation.md) for how Unity is launched. In short: batch mode first; if it fails, open the editor normally and continue
+without asking. The user does not need to watch it.
 
 ## 4. Run the workflow
 
