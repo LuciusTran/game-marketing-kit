@@ -37,7 +37,14 @@ Finished work is always copied to a shared delivery folder outside the project. 
 
 ## Version control
 
-Commit or push only when the user asks. When marketing output is committed on its own branch, switching back to another branch removes those files from the working tree: copy deliverables to the delivery folder before switching, or read them with `git worktree add`. Never commit raw capture frames, renderer work folders, local tool binaries, engine logs or save-game snapshots (they can contain player or device IDs). Repositories often ignore `*.mp4`; add the final media explicitly (`git add -f`) and check the commit actually happened before pushing.
+All marketing work happens on a Git branch named `marketing`, created from `build_android`:
+
+1. Before changing anything, run `git fetch <remote>` on the project's remote (`origin`, or the only remote). If the working tree has uncommitted changes that are not yours, stop and ask; do not stash, discard or carry them over.
+2. Switch to the branch: if `marketing` exists locally, `git switch marketing`; else if `<remote>/marketing` exists, `git switch --track <remote>/marketing`; otherwise create it from the latest `build_android` with `git switch -c marketing <remote>/build_android` (use the local `build_android` when the remote has none). If `build_android` exists neither locally nor on the remote, stop and ask which branch to start from.
+3. Do the work and commit only on `marketing`. Never commit to `build_android` or any other branch.
+4. When the work is finished and checked, push it: `git push -u <remote> marketing`. This creates the `marketing` branch on the remote when it does not exist yet. Never force-push; if the push is rejected, fetch, merge `<remote>/marketing` and push again, or report the conflict.
+
+When marketing output is committed on its own branch, switching back to another branch removes those files from the working tree: copy deliverables to the delivery folder before switching, or read them with `git worktree add`. Never commit raw capture frames, renderer work folders, local tool binaries, engine logs or save-game snapshots (they can contain player or device IDs). Repositories often ignore `*.mp4`; add the final media explicitly (`git add -f`) and check the commit actually happened before pushing.
 
 ## Authorized staging
 

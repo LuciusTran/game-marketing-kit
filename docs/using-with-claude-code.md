@@ -44,7 +44,7 @@ changes.
 | `stage freely, it only has to look good` | Authorises staging (budgets, unlocks, spawn points, scripted waves); all reported |
 | `remove <thing>` | Exclude an object, mode or broken item |
 | `plan only` | Stop after the plan |
-| `commit the marketing work on its own branch` | Commit/push (never done otherwise) |
+| *(default)* | Work happens on a `marketing` branch created from `build_android`; when finished it is pushed to `marketing` on the remote (created there if missing) |
 
 ## What the agent writes in your project
 
