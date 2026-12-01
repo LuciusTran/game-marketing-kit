@@ -1,15 +1,18 @@
 # Getting started
 
+Shortest path: one prompt with the kit link, the game link and your request, see
+[run-from-links.md](run-from-links.md). The steps below are the manual route.
+
 ## 0. One-line install (recommended)
 
 ```bash
 # macOS / Linux
-curl -fsSL https://raw.githubusercontent.com/LuciusTran/game-marketing-kit/main/install.sh | bash -s -- --unity-project ~/Projects/MyGame
+curl -fsSL https://gitlab.com/dauthangx/dreamy-auto-creative/-/raw/main/install.sh | bash -s -- --unity-project ~/Projects/MyGame
 ```
 
 ```powershell
 # Windows PowerShell
-$env:GMK_UNITY_PROJECT = "D:\Projects\MyGame"; irm https://raw.githubusercontent.com/LuciusTran/game-marketing-kit/main/install.ps1 | iex
+$env:GMK_UNITY_PROJECT = "D:\Projects\MyGame"; irm https://gitlab.com/dauthangx/dreamy-auto-creative/-/raw/main/install.ps1 | iex
 ```
 
 This downloads the kit to `~/game-marketing-kit` (`GMK_DIR` to change), installs Python if needed, and runs
@@ -20,7 +23,7 @@ again to write the MCP configuration, and continue at [4. Ask](#4-ask).
 ## 1. Clone and bootstrap
 
 ```bash
-git clone https://github.com/LuciusTran/game-marketing-kit.git
+git clone https://gitlab.com/dauthangx/dreamy-auto-creative.git
 cd game-marketing-kit
 python3 bootstrap.py --all
 ```
