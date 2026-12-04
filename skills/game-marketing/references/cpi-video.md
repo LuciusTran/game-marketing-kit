@@ -27,7 +27,7 @@ Sources: publisher notes supplied by the user (a "5 x 30sec CPI Videos Guideline
 
 - Publishers commonly ask for a **batch** (for example 5 slots × 30 s). Each slot should test a **different gameplay scenario or hook** (if the game has several hooks). After the first spend the ad network shifts budget to the best performer, so variety across the batch matters more than polishing one idea.
 - Change one main variable per video: the hook moment, the mode/scenario, the character/weapon set, or the pacing. Keep the rest comparable.
-- Name files so results can be traced: `cpi-01-<hook-id>-30s.mp4`. Record per video: hook (what happens in 0–3 s and why it should stop the scroll), scenario, hypothesis, and the source capture.
+- Name files with the studio convention (see the next section) and keep the hook id in the plan so results can be traced. Record per video: hook (what happens in 0–3 s and why it should stop the scroll), scenario, hypothesis, and the source capture.
 - Defaults when the user does not specify: **5 videos × 30 s** for a publisher batch request, otherwise the count the user asks for; 30 fps; the game's native orientation (see below).
 
 ## Hook library (pick what the game really has)
@@ -52,6 +52,21 @@ Sources: publisher notes supplied by the user (a "5 x 30sec CPI Videos Guideline
 The average viewer leaves around 5–10 s, so the gameplay explanation must already be clear by about 8 s.
 
 ## Orientation and formats
+
+## Studio set: ratios and names
+
+Deliver every CPI concept in three ratios from the same capture and the same edit spec (only `width`/`height` and `output` change):
+
+| Ratio | Size | File name |
+|---|---|---|
+| 16x9 | 1920×1080 | `cpi_<GAME>_16x9_no<N>.mp4` |
+| 9x16 | 1080×1920 | `cpi_<GAME>_9x16_no<N>.mp4` |
+| 4x5 | 1080×1350 | `cpi_<GAME>_4x5_no<N>.mp4` |
+| trailer | game orientation | `<GAME>_16x9_trailer.mp4` (or `_9x16_` for a portrait game) |
+
+`<GAME>` is the game's short code as the studio folders already use it (initials such as `SS` or `bb`; ask once if none exists), and `<N>` counts up per concept (`no1`, `no2`, `no3`, then continue after the highest number already in the delivery folder). Upload into the game's `video/cpi` and `video/trailer` folders; never overwrite an existing file there.
+
+**Reframing a landscape game to 9x16 or 4x5.** Capture the runs at a higher resolution (3840×2160 for a 1920×1080 master) so every output is a downscale: the master is the whole frame, 9x16 is a full-height 1215×2160 window, 4x5 a 1728×2160 window. `edit_video.py` reframes automatically when the output aspect differs from the capture: the window follows the recorded pointer during drags (the tray card and the drop both stay in view), otherwise the fight (`reframe_x: "action"`, the median position of recent native events), on a smooth spring. Captions shrink to fit, and the end card must lay out for portrait (logo within 92% of the width). Check the how-to beat in the narrow cut: the card being dragged, the drop and the FIGHT press must all be visible.
 
 Capture and deliver in the game's native orientation first (default of this kit). Feed placements prefer 9:16 or 4:5; if the user asks for those, reframe a landscape game honestly (crop on the action with a native camera zoom, or letterbox) — never stretch, never fake a portrait UI. Record the platform specs used and their check date.
 

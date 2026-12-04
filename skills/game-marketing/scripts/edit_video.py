@@ -35,6 +35,12 @@ The spec (paths are relative to the spec file unless absolute):
     ]
   }
 }
+Reframe: when the output aspect differs from the capture (a 9x16 or 4x5 cut from a 16:9 run), each shot shows a
+full-height window of the source with the output's aspect; the window follows the recorded pointer while it is
+visible (so the card and the drop stay in view), otherwise "reframe_x" (shot, then spec): "action" (default, the
+median x of recent native events that carry a viewport, i.e. where the fight is) or a number (0.5 = centre), with
+a smooth spring between them. Capture at a higher resolution (for example 3840x2160) so the window is downscaled,
+never upscaled. Captions shrink to fit the width.
 Shake is added automatically on native_explosion / native_use_nuke frames. Transitions: cut, fade, flash, dip,
 zoomin, zoomout, whip, push. One shot may set "fit": true to absorb the remaining frames so the timeline hits
 total_frames exactly. After encoding, the sibling scripts mix_audio.py, audit_audio_sync.py and hook_check.py run
@@ -123,6 +129,57 @@ class Editor:
             sh["drag_wins"] = self._drag_windows(sh["ev"])
             sh.setdefault("shake", [e["frame"] for e in sh["ev"] if e["type"] in ("native_explosion", "native_use_nuke")])
         self.shots = shots
+        self._reframe_paths()
+
+    # ---------- reframe (output aspect differs from the capture) ----------
+    def _source_size(self, sh):
+        if "src_size" not in sh:
+            with Image.open(sh["run_dir"] / f"images/frame-{sh['start']:06d}.png") as im:
+                sh["src_size"] = im.size
+        return sh["src_size"]
+
+    def _reframe_paths(self):
+        """Per shot, the left edge (source px) of a full-height window with the output aspect, or None when no reframe."""
+        for sh in self.shots:
+            if sh.get("endcard"):
+                continue
+            sw, shh = self._source_size(sh)
+            ww = shh * self.W / self.H
+            if ww >= sw - 0.5:
+                sh["rf"] = None
+                continue
+            ww = min(ww, sw)
+            target = sh.get("reframe_x", self.spec.get("reframe_x", "action"))
+            # "action": follow the median x of native events with an on-screen viewport over the last half second
+            by_frame = {}
+            if target == "action":
+                for e in sh["ev"]:
+                    vp = e.get("viewport")
+                    if vp and 0 <= vp[0] <= 1 and 0 <= vp[1] <= 1:
+                        by_frame.setdefault(e["frame"], []).append(vp[0] * sw)
+            xs, x, v = [], None, 0.0
+            for local in range(sh["length"]):
+                f = sh["start"] + local
+                p = sh["fr"].get(f, {}).get("pointer")
+                settle = 0.6
+                if p and p.get("visible"):
+                    want, settle = p["tip_px"][0], 0.35
+                elif target == "action":
+                    recent = [x_ for g in range(f - self.FPS // 2, f + 1) for x_ in by_frame.get(g, [])]
+                    want = sorted(recent)[len(recent) // 2] if len(recent) >= 3 else (xs and xs[-1] + ww / 2 or sw / 2)
+                else:
+                    want = float(target) * sw
+                want = min(max(want - ww / 2, 0), sw - ww)
+                if x is None:
+                    x = want
+                # critically damped spring, so the window glides and never jumps
+                k = 2 * math.pi / (settle * self.FPS)
+                a = k * k * (want - x) - 2 * k * v
+                v += a
+                x += v
+                x = min(max(x, 0), sw - ww)
+                xs.append(x)
+            sh["rf"] = (xs, ww, shh)
 
     @staticmethod
     def _jsonl(p: Path):
@@ -141,11 +198,15 @@ class Editor:
 
     # ---------- picture ----------
     def src(self, sh, f):
-        key = (str(sh["run_dir"]), f)
+        key = (str(sh["run_dir"]), f, id(sh) if sh.get("rf") else 0)
         if key not in self._cache:
             if len(self._cache) > 64:
                 self._cache.clear()
             img = Image.open(sh["run_dir"] / f"images/frame-{f:06d}.png").convert("RGB")
+            rf = sh.get("rf")
+            if rf:
+                x = rf[0][min(max(f - sh["start"], 0), len(rf[0]) - 1)]
+                img = img.crop((round(x), 0, round(x + rf[1]), rf[2]))
             self._cache[key] = img if img.size == (self.W, self.H) else img.resize((self.W, self.H), Image.Resampling.LANCZOS)
         return self._cache[key]
 
@@ -191,6 +252,11 @@ class Editor:
         sw = max(3, size // 9)
         f = self.font(size)
         l, t, r, b = f.getbbox(text, stroke_width=sw)
+        if r - l > self.W * 0.9:  # shrink to fit narrow (portrait) outputs
+            size = max(8, int(size * self.W * 0.9 / (r - l)))
+            sw = max(3, size // 9)
+            f = self.font(size)
+            l, t, r, b = f.getbbox(text, stroke_width=sw)
         layer = Image.new("RGBA", (r - l + 40, b - t + 40), (0, 0, 0, 0))
         d = ImageDraw.Draw(layer)
         d.text((26 - l, 28 - t), text, font=f, fill=(0, 0, 0, 130), stroke_width=sw, stroke_fill=(0, 0, 0, 130))
@@ -280,10 +346,21 @@ class Editor:
         mode = self.spec.get("hand", "drag")
         p = sh["fr"].get(sf, {}).get("pointer")
         if mode != "none" and p and p.get("visible") and (mode == "all" or any(a <= sf <= b for a, b in sh["drag_wins"])):
-            tx = (p["tip_px"][0] - x0) * self.W / cw
-            ty = (p["tip_px"][1] - y0) * self.H / ch
+            px, py = self._to_output(sh, local, p["tip_px"])
+            tx = (px - x0) * self.W / cw
+            ty = (py - y0) * self.H / ch
             img = self.draw_hand(img, (tx, ty), p.get("contact"))
         return self.overlays(img, sh, local)
+
+    def _to_output(self, sh, local, pt):
+        """Source pixel -> output pixel (before the shot's zoom crop)."""
+        rf = sh.get("rf")
+        sw, shh = self._source_size(sh)
+        if rf:
+            x = rf[0][min(max(local, 0), len(rf[0]) - 1)]
+            s = self.H / rf[2]
+            return (pt[0] - x) * s, pt[1] * s
+        return pt[0] * self.W / sw, pt[1] * self.H / shh
 
     def zoom(self, img, z, cx=0.5, cy=0.5):
         cw, ch = self.W / z, self.H / z
@@ -375,7 +452,8 @@ class Editor:
     def visual_onset(self, sh, f, vp, look=4):
         if not vp:
             return f
-        x, y = vp[0] * self.W, (1 - vp[1]) * self.H
+        ssw, ssh = self._source_size(sh)
+        x, y = self._to_output(sh, f - sh["start"], (vp[0] * ssw, (1 - vp[1]) * ssh))
         if not (0 <= x < self.W and 0 <= y < self.H):
             return f
         box = (int(max(0, x - 110)), int(max(0, y - 110)), int(min(self.W, x + 110)), int(min(self.H, y + 110)))
@@ -447,7 +525,10 @@ class Editor:
                 Tk = sh["t0"] + (k - sh["start"])
                 vp = e.get("viewport")
                 x0, _, cw, _ = self.crop_box(sh, local)
-                pan = (((vp[0] * self.W - x0) / cw) - 0.5) * 1.2 if vp else 0.0
+                if vp:
+                    ssw, ssh = self._source_size(sh)
+                    vx = self._to_output(sh, local, (vp[0] * ssw, (1 - vp[1]) * ssh))[0]
+                pan = (((vx - x0) / cw) - 0.5) * 1.2 if vp else 0.0
                 maxs = rule.get("max_seconds") or (rule["loop_seconds"] + 0.08 if rule.get("loop_seconds") else None)
                 add(self.rng.choice(names), Tk, 20 * math.log10(w) + rule.get("gain_db", 0) + self.rng.uniform(-1.0, 0.5), pan, maxs,
                     f"{sh['id']}-{e.get('id', f)}" if rule.get("audit") else None, Tk, rule.get("fade_out_s", 0.05))

@@ -13,7 +13,7 @@ Inspect verified mechanics, genre, platform/build settings, visual style, fonts,
 Honor existing briefs/approved settings first. Otherwise record and apply these editable defaults:
 - Language: existing primary marketing language, then game's configured primary language, else English.
 - Images: the studio **Up game** set ([output guidance](store-output.md#studio-up-game-set-default-image-delivery)): icon, logo, two banners, about nine screenshots at 2208×1242, 2622×1206 and 2732×2048, and three ad concepts in the GG_ADS and Mintgeral_ADS sizes, plus a contact sheet. A platform-specific listing (for example 8 Google Play phone screenshots) is made only when asked. Infer platform from project configuration. If multiple targets exist, start with Android/Google Play; add iOS only when requested or established in the brief. If target cannot be inferred, create a general screenshot set and label it as such.
-- Video: one 15-second MP4 trailer, 30 fps; for a CPI/ad request, 30-second videos (5 for an unspecified publisher batch, else the count asked), see [CPI videos](cpi-video.md); 1080×1920 for portrait games, 1920×1080 for landscape games. Follow game orientation; do not force portrait on desktop games.
+- Video: the studio set is **3 CPI concepts × 3 ratios = 9 CPI videos** (16x9 1920×1080, 9x16 1080×1920, 4x5 1080×1350, 30 s each) plus **1 trailer** in the game's orientation, see [CPI videos](cpi-video.md#studio-set-ratios-and-names). Make only the ratios the user asks for when they name some. Without a CPI request: one 15-second MP4 trailer, 30 fps; 1080×1920 for portrait games, 1920×1080 for landscape games. Follow game orientation for the master; other ratios are honest reframes of the same capture.
 - Message: demonstrate the strongest verified core gameplay mechanic. Infer the audience conservatively from actual game content.
 - Visual identity: actual game's art direction, palette, fonts and recognizable subjects; no fixed tank theme, banner layout or invented characters.
 - Audio: real game SFX and supplied/licensed music; without cleared music omit it. Do not obtain paid assets or make up rights.
@@ -34,6 +34,19 @@ Check current official store specs for the chosen platform before final export; 
 ## Delivery folder
 
 Finished work is always copied to a shared delivery folder outside the project. Its root is, in order: `deliver.py --root`, the `GAME_MARKETING_DELIVERY_ROOT` environment variable, `game-marketing/delivery.json` (written by `install.py --delivery-root <dir>`), or an automatic per-OS default that is then saved: on Windows the data drive (not the system drive) with the most free space, e.g. `D:\Marketing_Game`; on Linux the largest writable data volume under `/mnt` or `/media`, else `~/Marketing_Game`; on macOS `~/Movies/Marketing_Game`. `python3 scripts/deliver.py --show-root` prints the choice; tell the user where it is. Finish by copying the final video, its review report, the store images, contact sheet and editable caption sources into `<root>/<Game Name>/` with `scripts/deliver.py`, using the game's display name as the folder name. Copy relative references that editable sources need (fonts, source captures) so they still open there. Every game gets its own folder `<root>/<Game Name>/`. Then pack that folder into one shareable archive kept inside it, `<root>/<Game Name>/<Game Name>.zip`, with `scripts/deliver.py --game "<Game Name>" --zip` (or add `--zip` to the copy command); the script verifies the archive and never puts the archive inside itself. The delivery root also holds one user guide, `HOW-TO-USE.md`, next to the game folders; `deliver.py` creates it from `assets/delivery-guide.md` when missing and never replaces an existing (possibly user-edited) guide. Include a short README in the game folder that says what each file is, in the user's language. Report the archive path and size to the user. Never overwrite an earlier delivery or archive without `--overwrite` and a reason.
+
+Studio share layout. When the user names a studio share (for example a NAS game folder), upload there with this structure, copying files without overwriting existing ones unless the user asks for that file to be replaced:
+
+```
+<Game Name>/
+  Up game/                      Icon_512x512.png, Banner_1024x500.png, Banner_1024x500_v2.png,
+                                <Game_Name>_Logo_Transparent.png, Screenshot/<WxH>/NN-slug.png,
+                                Ads/GG_ADS/..., Ads/Mintgeral_ADS/...   (store-output.md; make_upgame.py check)
+  video/cpi/                    cpi_<GAME>_16x9_no<N>.mp4, cpi_<GAME>_9x16_no<N>.mp4, cpi_<GAME>_4x5_no<N>.mp4
+  video/trailer/                <GAME>_16x9_trailer.mp4
+```
+
+`<GAME>` is the studio short code for the game (ask, or reuse the one already in the folder). The default set is 3 CPI concepts × 3 ratios plus 1 trailer (cpi-video.md, "Studio set"). Verify each upload by size or byte comparison.
 
 ## Version control
 
